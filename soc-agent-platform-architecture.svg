@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="820" viewBox="0 0 1400 820" role="img" aria-labelledby="title desc">
+  <title id="title">SOC Agent Platform Architecture</title>
+  <desc id="desc">Two connected views: a security log ingestion pipeline and an AI-assisted SOC investigation workflow.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#101827"/>
+      <stop offset="1" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1d4ed8"/>
+      <stop offset="1" stop-color="#2563eb"/>
+    </linearGradient>
+    <linearGradient id="violet" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6d28d9"/>
+      <stop offset="1" stop-color="#7c3aed"/>
+    </linearGradient>
+    <linearGradient id="teal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f766e"/>
+      <stop offset="1" stop-color="#0d9488"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,5 L0,10 z" fill="#93a4bb"/>
+    </marker>
+    <style>
+      .title{font:700 30px system-ui,-apple-system,Segoe UI,sans-serif;fill:#f8fafc}
+      .subtitle{font:400 15px system-ui,-apple-system,Segoe UI,sans-serif;fill:#a8b5c7}
+      .section{font:700 17px system-ui,-apple-system,Segoe UI,sans-serif;fill:#dbeafe;letter-spacing:1.1px}
+      .nodeTitle{font:700 17px system-ui,-apple-system,Segoe UI,sans-serif;fill:#f8fafc;text-anchor:middle}
+      .nodeSub{font:400 13px system-ui,-apple-system,Segoe UI,sans-serif;fill:#d3deeb;text-anchor:middle}
+      .small{font:500 12px system-ui,-apple-system,Segoe UI,sans-serif;fill:#a8b5c7}
+      .connector{fill:none;stroke:#93a4bb;stroke-width:3;marker-end:url(#arrow)}
+      .node{stroke:#64748b;stroke-opacity:.45;stroke-width:1.2}
+    </style>
+  </defs>
+
+  <rect width="1400" height="820" rx="24" fill="url(#bg)"/>
+  <circle cx="1290" cy="90" r="100" fill="#2563eb" opacity=".08"/>
+  <circle cx="90" cy="735" r="130" fill="#7c3aed" opacity=".07"/>
+
+  <text x="64" y="66" class="title">SOC Agent Platform Architecture</text>
+  <text x="64" y="96" class="subtitle">Security telemetry ingestion, tool-driven retrieval, and AI-assisted investigation</text>
+
+  <rect x="42" y="128" width="1316" height="250" rx="18" fill="#172235" stroke="#334155" stroke-width="1"/>
+  <text x="72" y="166" class="section">01  LOG INGESTION &amp; NORMALIZATION</text>
+  <text x="72" y="190" class="small">Collect, stream, parse, and persist security telemetry</text>
+
+  <!-- ingestion connectors -->
+  <path class="connector" d="M258 275 H300"/>
+  <path class="connector" d="M508 275 H550"/>
+  <path class="connector" d="M758 275 H800"/>
+  <path class="connector" d="M1008 275 H1050"/>
+
+  <!-- ingestion nodes -->
+  <rect class="node" x="72" y="218" width="186" height="112" rx="14" fill="#263449"/>
+  <text x="165" y="263" class="nodeTitle">Event Sources</text>
+  <text x="165" y="288" class="nodeSub">Endpoints &amp; security logs</text>
+
+  <rect class="node" x="322" y="218" width="186" height="112" rx="14" fill="#164e63"/>
+  <text x="415" y="263" class="nodeTitle">Elasticsearch</text>
+  <text x="415" y="288" class="nodeSub">Telemetry search</text>
+
+  <rect class="node" x="572" y="218" width="186" height="112" rx="14" fill="#713f12"/>
+  <text x="665" y="263" class="nodeTitle">Kafka</text>
+  <text x="665" y="288" class="nodeSub">Streaming pipeline</text>
+
+  <rect class="node" x="822" y="218" width="186" height="112" rx="14" fill="#4c1d95"/>
+  <text x="915" y="263" class="nodeTitle">Drain3</text>
+  <text x="915" y="288" class="nodeSub">Log template extraction</text>
+
+  <rect class="node" x="1072" y="218" width="186" height="112" rx="14" fill="#134e4a"/>
+  <text x="1165" y="263" class="nodeTitle">ClickHouse</text>
+  <text x="1165" y="288" class="nodeSub">Structured log storage</text>
+
+  <rect x="42" y="402" width="1316" height="360" rx="18" fill="#172235" stroke="#334155" stroke-width="1"/>
+  <text x="72" y="442" class="section">02  AI-ASSISTED SOC INVESTIGATION</text>
+  <text x="72" y="466" class="small">An analyst request is routed through MCP tools, retrieval, and LLM-based analysis</text>
+
+  <!-- workflow connectors -->
+  <path class="connector" d="M224 585 H246"/>
+  <path class="connector" d="M398 585 H420"/>
+  <path class="connector" d="M572 585 H594"/>
+  <path class="connector" d="M746 585 H768"/>
+  <path class="connector" d="M920 585 H942"/>
+  <path class="connector" d="M1094 585 H1116"/>
+
+  <!-- workflow nodes -->
+  <rect class="node" x="72" y="526" width="152" height="118" rx="14" fill="#263449"/>
+  <text x="148" y="570" class="nodeTitle">SOC Analyst</text>
+  <text x="148" y="596" class="nodeSub">Investigation query</text>
+
+  <rect class="node" x="246" y="526" width="152" height="118" rx="14" fill="url(#blue)"/>
+  <text x="322" y="570" class="nodeTitle">SOC AI Agent</text>
+  <text x="322" y="596" class="nodeSub">Reasoning &amp; planning</text>
+
+  <rect class="node" x="420" y="526" width="152" height="118" rx="14" fill="url(#violet)"/>
+  <text x="496" y="570" class="nodeTitle">MCP Server</text>
+  <text x="496" y="596" class="nodeSub">17+ SOC tools</text>
+
+  <rect class="node" x="594" y="526" width="152" height="118" rx="14" fill="#334155"/>
+  <text x="670" y="570" class="nodeTitle">Hybrid Retrieval</text>
+  <text x="670" y="596" class="nodeSub">Search + filtering</text>
+
+  <rect class="node" x="768" y="526" width="152" height="118" rx="14" fill="#164e63"/>
+  <text x="844" y="570" class="nodeTitle">Reranking</text>
+  <text x="844" y="596" class="nodeSub">Relevance refinement</text>
+
+  <rect class="node" x="942" y="526" width="152" height="118" rx="14" fill="#713f12"/>
+  <text x="1018" y="570" class="nodeTitle">Gemma 3</text>
+  <text x="1018" y="596" class="nodeSub">LLM analysis</text>
+
+  <rect class="node" x="1116" y="526" width="186" height="118" rx="14" fill="url(#teal)"/>
+  <text x="1209" y="570" class="nodeTitle">Investigation</text>
+  <text x="1209" y="596" class="nodeSub">Findings &amp; response</text>
+
+  <!-- search data sources note -->
+  <rect x="450" y="700" width="440" height="34" rx="17" fill="#0f172a" stroke="#475569"/>
+  <text x="670" y="722" class="small" text-anchor="middle">Elasticsearch + ClickHouse provide searchable context</text>
+</svg>
